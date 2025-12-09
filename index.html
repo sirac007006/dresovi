@@ -1,1 +1,998 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DresShop - Premium Fudbalski Dresovi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --text: #1a1a1a;
+            --text-light: #666;
+            --bg: #ffffff;
+            --bg-gray: #f8f9fa;
+            --border: #e0e0e0;
+            --success: #00C853;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--bg);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: var(--bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            background: var(--text);
+            color: white;
+            padding: 8px 0;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--text);
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .icon-btn:hover {
+            color: var(--primary);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        /* Search & Filter */
+        .search-section {
+            padding: 30px 20px;
+            background: var(--bg-gray);
+        }
+
+        .search-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 48px 14px 20px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 20px;
+        }
+
+        .filter-chips {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scrollbar-width: none;
+        }
+
+        .filter-chips::-webkit-scrollbar {
+            display: none;
+        }
+
+        .chip {
+            padding: 8px 16px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .chip:hover, .chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .category-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .category-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .category-card p {
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        /* Products Grid */
+        .products-section {
+            padding: 50px 20px;
+            background: var(--bg-gray);
+        }
+
+        .products-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge.sale {
+            background: #FF3B30;
+        }
+
+        .product-info {
+            padding: 16px;
+        }
+
+        .product-brand {
+            color: var(--text-light);
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .price-current {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .price-old {
+            font-size: 16px;
+            color: var(--text-light);
+            text-decoration: line-through;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stock-info {
+            font-size: 13px;
+            color: var(--success);
+            font-weight: 500;
+        }
+
+        .stock-info.low {
+            color: #FF9500;
+        }
+
+        .stock-info.out {
+            color: #FF3B30;
+        }
+
+        .btn-add-cart {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-add-cart:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-notify {
+            background: var(--bg-gray);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .btn-notify:hover {
+            background: var(--border);
+        }
+
+        /* Features */
+        .features-section {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .feature-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            color: var(--primary);
+        }
+
+        .feature-content h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .feature-content p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: white;
+            padding: 40px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin: 24px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 30px;
+            padding-top: 20px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Tablet */
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Desktop */
+        @media (min-width: 1024px) {
+            .hero {
+                padding: 100px 20px;
+            }
+
+            .hero h1 {
+                font-size: 56px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card, .category-card, .feature-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--text);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            align-items: center;
+            gap: 12px;
+            z-index: 2000;
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            ⚡ BESPLATNA DOSTAVA za narudžbine preko 50€
+        </div>
+        <nav>
+            <a href="#" class="logo">DresShop</a>
+            <div class="nav-icons">
+                <button class="icon-btn" aria-label="Pretraga">🔍</button>
+                <button class="icon-btn" aria-label="Profil">👤</button>
+                <button class="icon-btn" aria-label="Korpa">
+                    🛒
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Premium Fudbalski Dresovi</h1>
+            <p>Originalni dresovi tvog omiljenog kluba. Najbolje cijene, brza dostava.</p>
+            <button class="btn-primary" onclick="scrollToProducts()">Pogledaj Kolekciju</button>
+        </div>
+    </section>
+
+    <!-- Search & Filter -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Pretraži dresove..." onkeyup="searchProducts()">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="filter-chips">
+                <div class="chip active" onclick="filterProducts('all')">Svi</div>
+                <div class="chip" onclick="filterProducts('nike')">Nike</div>
+                <div class="chip" onclick="filterProducts('adidas')">Adidas</div>
+                <div class="chip" onclick="filterProducts('puma')">Puma</div>
+                <div class="chip" onclick="filterProducts('sale')">Popust</div>
+                <div class="chip" onclick="filterProducts('2024')">Sezona 2024/25</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section">
+        <div class="section-header">
+            <h2>Kategorije</h2>
+            <a href="#" class="view-all">Vidi sve →</a>
+        </div>
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="category-icon">⚽</div>
+                <h3>Klubovi</h3>
+                <p>Najbolji evropski klubovi</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🏆</div>
+                <h3>Reprezentacije</h3>
+                <p>Nacionalni timovi</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🎽</div>
+                <h3>Retro</h3>
+                <p>Klasični dresovi</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">✨</div>
+                <h3>Novo</h3>
+                <p>Najnovije kolekcije</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-section" id="products">
+        <div class="products-container">
+            <div class="section-header">
+                <h2>Izdvajamo</h2>
+                <a href="#" class="view-all">Vidi sve dresove →</a>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Product 1 -->
+                <div class="product-card" data-category="nike" data-name="Manchester United Home Dres 2024/25">
+                    <div class="product-image">
+                        <span class="badge">Novo</span>
+                        ⚽
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Nike</div>
+                        <div class="product-name">Manchester United Home Dres 2024/25</div>
+                        <div class="product-price">
+                            <span class="price-current">89.99€</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="stock-info">Na stanju (24)</span>
+                            <button class="btn-add-cart" onclick="addToCart('Manchester United')">Dodaj</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card" data-category="adidas sale" data-name="Real Madrid Home Dres 2023/24">
+                    <div class="product-image">
+                        <span class="badge sale">-30%</span>
+                        🏆
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Adidas</div>
+                        <div class="product-name">Real Madrid Home Dres 2023/24</div>
+                        <div class="product-price">
+                            <span class="price-current">69.99€</span>
+                            <span class="price-old">99.99€</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="stock-info low">Samo 3 komada</span>
+                            <button class="btn-add-cart" onclick="addToCart('Real Madrid')">Dodaj</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card" data-category="nike" data-name="PSG Home Dres 2024/25">
+                    <div class="product-image">
+                        ⚡
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Nike</div>
+                        <div class="product-name">PSG Home Dres 2024/25</div>
+                        <div class="product-price">
+                            <span class="price-current">84.99€</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="stock-info">Na stanju (18)</span>
+                            <button class="btn-add-cart" onclick="addToCart('PSG')">Dodaj</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card" data-category="puma" data-name="AC Milan Home Dres 2024/25">
+                    <div class="product-image">
+                        🔴
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Puma</div>
+                        <div class="product-name">AC Milan Home Dres 2024/25</div>
+                        <div class="product-price">
+                            <span class="price-current">79.99€</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="stock-info out">Nema na stanju</span>
+                            <button class="btn-add-cart btn-notify" onclick="notifyMe('AC Milan')">Obavijesti me</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card" data-category="adidas" data-name="Bayern Munich Home Dres 2024/25">
+                    <div class="product-image">
+                        🔴
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Adidas</div>
+                        <div class="product-name">Bayern Munich Home Dres 2024/25</div>
+                        <div class="product-price">
+                            <span class="price-current">89.99€</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="stock-info">Na stanju (15)</span>
+                            <button class="btn-add-cart" onclick="addToCart('Bayern Munich')">Dodaj</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card" data-category="nike sale" data-name="Barcelona Away Dres 2023/24">
+                    <div class="product-image">
+                        <span class="badge sale">-25%</span>
+                        💙
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Nike</div>
+                        <div class="product-name">Barcelona Away Dres 2023/24</div>
+                        <div class="product-price">
+                            <span class="price-current">74.99€</span>
+                            <span class="price-old">99.99€</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="stock-info">Na stanju (12)</span>
+                            <button class="btn-add-cart" onclick="addToCart('Barcelona')">Dodaj</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card" data-category="adidas" data-name="Juventus Home Dres 2024/25">
+                    <div class="product-image">
+                        ⚪
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Adidas</div>
+                        <div class="product-name">Juventus Home Dres 2024/25</div>
+                        <div class="product-price">
+                            <span class="price-current">84.99€</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="stock-info">Na stanju (20)</span>
+                            <button class="btn-add-cart" onclick="addToCart('Juventus')">Dodaj</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card" data-category="nike 2024" data-name="Liverpool Home Dres 2024/25">
+                    <div class="product-image">
+                        <span class="badge">Novo</span>
+                        🔴
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Nike</div>
+                        <div class="product-name">Liverpool Home Dres 2024/25</div>
+                        <div class="product-price">
+                            <span class="price-current">89.99€</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="stock-info">Na stanju (30)</span>
+                            <button class="btn-add-cart" onclick="addToCart('Liverpool')">Dodaj</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <div class="feature-content">
+                    <h3>Brza Dostava</h3>
+                    <p>Besplatna dostava za narudžbine preko 50€</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <div class="feature-content">
+                    <h3>Originalni Proizvodi</h3>
+                    <p>100% originalni dresovi sa garancijom</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <div class="feature-content">
+                    <h3>Laka Zamjena</h3>
+                    <p>Zamjena ili povrat u roku od 14 dana</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">DresShop</div>
+            <div class="footer-links">
+                <a href="#">O nama</a>
+                <a href="#">Kontakt</a>
+                <a href="#">Dostava</a>
+                <a href="#">Povraćaj</a>
+                <a href="#">Uslovi korišćenja</a>
+                <a href="#">Privatnost</a>
+            </div>
+            <div class="social-icons">
+                <a href="#" class="social-icon">📘</a>
+                <a href="#" class="social-icon">📷</a>
+                <a href="#" class="social-icon">🐦</a>
+                <a href="#" class="social-icon">📧</a>
+            </div>
+            <div class="footer-bottom">
+                © 2024 DresShop. Sva prava zadržana.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span>✅</span>
+        <span id="toastMessage">Proizvod dodat u korpu!</span>
+    </div>
+
+    <script>
+        let cartCount = 0;
+
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function addToCart(productName) {
+            cartCount++;
+            document.querySelector('.cart-count').textContent = cartCount;
+            showToast(`${productName} dres dodat u korpu!`);
+        }
+
+        function notifyMe(productName) {
+            const email = prompt(`Unesite email adresu da vas obavijestimo kada ${productName} dres bude dostupan:`);
+            if (email) {
+                showToast(`Hvala! Obavijestićemo vas na ${email}`);
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function filterProducts(category) {
+            const chips = document.querySelectorAll('.chip');
+            chips.forEach(chip => chip.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const products = document.querySelectorAll('.product-card');
+            products.forEach(product => {
+                if (category === 'all') {
+                    product.style.display = 'block';
+                } else {
+                    const categories = product.getAttribute('data-category');
+                    if (categories.includes(category)) {
+                        product.style.display = 'block';
+                    } else {
+                        product.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const products = document.querySelectorAll('.product-card');
+            
+            products.forEach(product => {
+                const productName = product.getAttribute('data-name').toLowerCase();
+                if (productName.includes(searchTerm)) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
